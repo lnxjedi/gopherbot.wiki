@@ -1,1 +1,1 @@
-See the root [README](../../gopherbot/README.md)
+See the root [README](../../gopherbot/blob/master/README.md)
