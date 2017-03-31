@@ -8,7 +8,7 @@ to write a robot that was more approachable for systems administrators like myse
 ability, but not steeped in the heavily object-oriented event-driven programming patterns common with today's
 web applications. Towards that end, Gopherbot's design:
 
-* Is CGI-like in operation: the compiled server process spawns scripts which can then use a simple API for interacting with the user
+* Is CGI-like in operation: the compiled server process spawns scripts which can then use a simple API for interacting with the user / chat service
 * Supports any number of scripting languages by using a simple json-over-http localhost interface
 * Tends more towards a multi-process design with calls that block, and away from event-driven callback functions
 
