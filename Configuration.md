@@ -1,6 +1,21 @@
 Gopherbot is designed to be highly and flexibly configured, putting a lot of functionality in the hands of
 a system administrator who may be deploying plugins written by a third party or someone else in the organization.
 
+Table of Contents
+=================
+
+  * [Configuration directories and configuration file precedence](#configuration-directories-and-configuration-file-precedence)
+  * [Primary configuration file, gopherbot\.yaml](#primary-configuration-file-gopherbotyaml)
+    * [Configuration Directives](#configuration-directives)
+      * [AdminContact, Name and Alias](#admincontact-name-and-alias)
+      * [Email and MailConfig](#email-and-mailconfig)
+      * [Connection Protocol](#connection-protocol)
+      * [Brain](#brain)
+      * [AdminUsers, IgnoreUsers, and Elevation](#adminusers-ignoreusers-and-elevation)
+      * [DefaultChannels and JoinChannels](#defaultchannels-and-joinchannels)
+      * [ExternalPlugins](#externalplugins)
+      * [LocalPort and LogLevel](#localport-and-loglevel)
+
 # Configuration directories and configuration file precedence
 
 Gopherbot's configuration file loading is designed around installation where credentials and other per-robot variables are configured in the **install directory**, and plugins, additional libraries, and common configuration reside in a **local config directory**, which is likely a git repository. A standard Linux install with a configuration management tool would unzip the archive in /opt/gopherbot and set e.g. the Slack Token in /opt/gopherbot/conf/gopherbot.yaml. Local configuration might be in /usr/local/etc/gopherbot, and external
