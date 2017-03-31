@@ -52,15 +52,47 @@ BrainConfig:
 Gopherbot ships with a simple file-based brain, with pluggable support for creating e.g. a redis based brain.
 The BrainDirectory can be given as an absolute path or as a sub-directory of the local config directory.
 
-### AdminUsers and Elevation
+### AdminUsers, IgnoreUsers, and Elevation
 ```yaml
 AdminUsers: [ 'alicek', 'bobj' ]
+IgnoreUsers: [ 'danl', 'otherbot' ]
 ElevateMethod: topt
 ElevateConfig:
   TimeoutSeconds: 3600
   TimeoutType: idle
 ```
 Users listed as admins have access to builtin administrative commands for viewing logs, changing log level,
-reloading and terminating the robot. Individual commands can be configured to require elevation, normally requiring the user to provide some variety of MFA token before completing the command. More information on
+reloading and terminating the robot. The robot will never respond to users listed in IgnoreUsers.
+
+Individual commands can be configured to require elevation, normally requiring the user to provide some variety of MFA token before completing the command. More information on
 elevation is in [Configuring Elevation](Elevation.md).
 
+### DefaultChannels and JoinChannels
+```yaml
+DefaultChannels: [ 'general', 'random' ]
+JoinChannels: [ 'security', 'infrastructure', 'lunch' ]
+```
+DefaultChannels specify which channels a plugin will be active in if the plugin doesn't explicitly list it's
+channels. JoinChannels specify the channels the robot will try to join when logging in (though this isn't
+supported in the Slack connector).
+
+### ExternalPlugins
+```yaml
+ExternalPlugins:
+- Name: rubydemo
+  Path: plugins/rubydemo
+- Name: psdemo
+  Path: plugins/psdemo.ps1
+```
+Most Gopherbot command plugins ship as single script files for any of several scripting languages. Installing
+a new plugin only entails copying the plugin to an appropriate plugin directory (e.g. <config dir>/plugins/) and
+listing the plugin in the robot's ExternalPlugins.
+
+### LocalPort and LogLevel
+```yaml
+LocalPort: 8880
+LogLevel: info
+```
+Gopherbot command plugins communicate with the gopherbot process via JSON over http on a localhost port. The
+port to use is configured with LocalPort. LogLevel specifies the initial logging level for the robot, one of error, warn, info, debug, or trace. The log level can also be adjusted on the fly by an administrator. Note that
+on Windows, debug and trace logging is only available in immediate mode during plugin development.
