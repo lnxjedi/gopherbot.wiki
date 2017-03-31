@@ -1,7 +1,7 @@
-My work with ChatOps began with Hubot. Not being a very talented (or motivated) Javascript/NodeJS programmer,
-my Hubot commands invariably followed the same pattern: write it in Javascript if it was easier/simpler to do
-so, otherwise shell out to bash and return the results. This was productive and gave results, but it was ugly
-and limited in functionality.
+My work with ChatOps began with Hubot around 2012. Not being a very talented (or motivated) Javascript/NodeJS
+programmer, my Hubot commands invariably followed the same pattern: write it in Javascript if it was
+easier/simpler to do so, otherwise shell out to bash and return the results. This was productive and gave
+results, but it was ugly and limited in functionality.
 
 When I began teaching myself Go, I needed a good project to learn with. After my experience with Hubot, I decided
 to write a robot that was more approachable for systems administrators like myself who are heavy on scripting
