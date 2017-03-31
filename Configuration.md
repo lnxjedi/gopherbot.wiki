@@ -12,11 +12,14 @@ The robot's core configuration is obtained by simply loading conf/gopherbot.yaml
 ## Configuration Directives
 Note that some of this information is also available as comments in the distributed conf/gopherbot.yaml
 
-### AdminContact
+### AdminContact, Name and Alias
 ```yaml
 AdminContact: Joe Admin, <sysadmin@my.org>
+Name: Robbie Robot
+Alias: ";"
 ```
-Informational only, provided to users who ask for help.
+Admin contact and Name are informational only, provided to users who ask for help. Note that you needn't specify <code>Name</code> for Slack - the robot will automatically obtain the name configured for the integration. The
+alias can be used as shorthand for the robot's handle when addressing commands to the robot in a channel.
 
 ### Email and MailConfig
 ```yaml
@@ -27,3 +30,37 @@ MailConfig:
   User: robot
   Password: itsasecret
 ```
+Email is informational, but required for the robot to be able to send email.
+
+### Connection Protocol
+```yaml
+Protocol: slack
+ProtocolConfig:
+  SlackToken: "xoxb-forgetitmackimnotputtingmytokenhere"
+  MaxMessageSplit: 2
+```
+Currently the only connector plugin is for Slack. Whenever a plugin sends a very long message (longer than the
+Slack maximum length), the slack connector will automatically break the message up into shorter messages;
+MaxMessageSplit determines the maximum number to split a message into before truncating.
+
+### Brain
+```yaml
+Brain: file
+BrainConfig:
+  BrainDirectory: brain
+```
+Gopherbot ships with a simple file-based brain, with pluggable support for creating e.g. a redis based brain.
+The BrainDirectory can be given as an absolute path or as a sub-directory of the local config directory.
+
+### AdminUsers and Elevation
+```yaml
+AdminUsers: [ 'alicek', 'bobj' ]
+ElevateMethod: topt
+ElevateConfig:
+  TimeoutSeconds: 3600
+  TimeoutType: idle
+```
+Users listed as admins have access to builtin administrative commands for viewing logs, changing log level,
+reloading and terminating the robot. Individual commands can be configured to require elevation, normally requiring the user to provide some variety of MFA token before completing the command. More information on
+elevation is in [Configuring Elevation](Elevation.md).
+
