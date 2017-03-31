@@ -4,8 +4,9 @@ a system administrator who may be deploying plugins written by a third party or 
 Table of Contents
 =================
 
-  * [Configuration directories and configuration file precedence](#configuration-directories-and-configuration-file-precedence)
-  * [Primary configuration file, gopherbot\.yaml](#primary-configuration-file-gopherbotyaml)
+  * [Table of Contents](#table-of-contents)
+  * [Configuration Directories and Configuration File Precedence](#configuration-directories-and-configuration-file-precedence)
+  * [Primary Configuration File \- gopherbot\.yaml](#primary-configuration-file---gopherbotyaml)
     * [Configuration Directives](#configuration-directives)
       * [AdminContact, Name and Alias](#admincontact-name-and-alias)
       * [Email and MailConfig](#email-and-mailconfig)
@@ -15,6 +16,16 @@ Table of Contents
       * [DefaultChannels and JoinChannels](#defaultchannels-and-joinchannels)
       * [ExternalPlugins](#externalplugins)
       * [LocalPort and LogLevel](#localport-and-loglevel)
+  * [Plugin Configuration](#plugin-configuration)
+    * [Plugin Configuration Directives](#plugin-configuration-directives)
+      * [Disabled](#disabled)
+      * [DisallowDirect, DirectOnly, Channels and AllChannels](#disallowdirect-directonly-channels-and-allchannels)
+      * [CatchAll](#catchall)
+      * [Users, RequireAdmin](#users-requireadmin)
+      * [ElevatedCommands and ElevateImmediateCommands](#elevatedcommands-and-elevateimmediatecommands)
+      * [Help](#help)
+      * [CommandMatchers, ReplyMatchers, and MessageMatchers](#commandmatchers-replymatchers-and-messagematchers)
+      * [Config](#config)
 
 # Configuration Directories and Configuration File Precedence
 
