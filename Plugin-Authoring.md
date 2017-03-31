@@ -1,3 +1,5 @@
+**NOTE: Unfinished**
+
 This article deals mainly with writing plugins in one of the scripting languages supported by Gopherbot,
 the most popular means for writing new command plugins. For writing native compiled-in plugins in Go, see
 `gopherbot/main.go` and the sample plugins in `goplugins/`. API documentation for Robot methods is available
