@@ -141,8 +141,8 @@ Useful for disabling compiled-in Go plugins.
 
 ### AllowDirect, DirectOnly, Channels and AllChannels
 ```yaml
-AllowDirect: false # default
-DirectOnly: true      # default: false
+AllowDirect: false  # default
+DirectOnly: true    # default: false
 ```
 ```yaml
 Channels:
