@@ -15,7 +15,7 @@ On start-up and during a reload, the robot will run each external script plugin 
 # Calling Convention
 The plugin's configuration specifies `CommandMatchers` and `MessageMatchers` that associate regular expressions with plugin commands:
 ```yaml
- MessageMatchers:
+MessageMatchers:
 - Command: help
   Regex: '^(?i:help)$'
 CommandMatchers:
