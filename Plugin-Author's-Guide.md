@@ -10,7 +10,7 @@ Note that the script plugin API is implemented on top of the native Go API, so t
 # Default Configuration
 Plugin configuration is fully documented in the [configuration](Configuration.md) article; you should be familiar with that document before beginning to write your own plugins.
 
-On start-up and during a reload, the robot will run each external script plugin with an argument of `configure`. The plugin should respond by writing the plugin default configuration to standard out and exiting with exit code 0.
+On start-up and during a reload, the robot will run each external script plugin with an argument of `configure`. The plugin should respond by writing the plugin default configuration to standard out and exiting with exit code 0. When responding to `configure`, the plugin shouldn't initialize a robot object or make any API calls, as `configure` is called without setting robot environment variables.
 
 # Calling Convention
 The plugin's configuration specifies `CommandMatchers` and `MessageMatchers` that associate regular expressions with plugin commands:
@@ -23,7 +23,7 @@ CommandMatchers:
   Command: remember
   Contexts: [ "item" ]
 ```
-Whenever a `CommandMatcher` regex matches a command given to the robot, or a `MessageMatcher` matches an ambient message, the robot spawns a child process and executes the plugin script with the first argument being the matched `Command`, and subsequent arguments corresponding to the regex capture groups (which may in some cases be an empty string). During script execution, plugins use a language-specific API to interact with the robot and the user. Normally this means instantiating the Robot object and calling methods on it.
+Whenever a `CommandMatcher` regex matches a command given to the robot, or a `MessageMatcher` matches an ambient message, the robot spawns a child process with a set of environment variables, and executes the plugin script with the first argument being the matched `Command`, and subsequent arguments corresponding to the regex capture groups (which may in some cases be an empty string). During script execution, plugins use a language-specific API to interact with the robot and the user. Normally this means instantiating the Robot object which script libraries construct from environment variables, and then calling methods on it.
 
 ## Reserved Commands
 In addition to the `configure` command, which instructs a plugin to dump it's default configuration to standard out, the following commands are reserved:
