@@ -163,14 +163,14 @@ argument.
 
 ### Users, RequireAdmin
 ```yaml
-Users: [ 'alicek', 'bobc' ]
+Users: [ 'alicek', 'bobc', 'bot:ServerWatch:*' ]
 ```
 ```yaml
 RequireAdmin: true  # default: false
 ```
 Users and RequireAdmin can be used to restrict a given plugin to a given list of users, or only bot
 administrators. If a given plugin isn't allowed for a given user, the robot will behave as if the plugin
-doesn't exist for that user, and won't provide help text.
+doesn't exist for that user, and won't provide help text. Note that `Users` can take globbing characters, mainly useful for matching messages from another bot or integration.
 
 ### ElevatedCommands and ElevateImmediateCommands
 ```yaml
