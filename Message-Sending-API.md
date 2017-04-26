@@ -1,3 +1,15 @@
+Table of Contents
+=================
+
+  * [Say and Reply](#say-and-reply)
+  * [SendUserMessage, SendChannelMessage and SendUserChannelMessage](#sendusermessage-sendchannelmessage-and-senduserchannelmessage)
+  * [Message Formatting](#message-formatting)
+  * [Code Examples](#code-examples)
+    * [Bash](#bash)
+    * [Powershell](#powershell)
+    * [Python](#python)
+    * [Ruby](#ruby)
+
 # Say and Reply
 `Say` and `Reply` are the staples of message sending. Both are generally used for replying to the person who spoke to the robot, but `Reply` will also _mention_ the user. Normally, `Say` is used when the robot responds immediately to the user, but `Reply` is used when the robot is performing a task that takes more than a few minutes, and the robot needs to direct the message to the user to update them with progress on the task. Both `Say` and `Reply` take a `message` argument, and an optional second `format` argument that can be `variable` (the default) for variable-width text, or `fixed` for fixed-width text. The `fixed` format is normally used with embedded newlines to create tabular output where the columns will line up. The return value is not normally checked, but can be one of `Ok`, `UserNotFound`, `ChannelNotFound`, or `FailedUserDM`.
 

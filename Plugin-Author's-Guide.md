@@ -7,6 +7,21 @@ https://godoc.org/github.com/uva-its/gopherbot/bot#Robot
 
 Note that the script plugin API is implemented on top of the native Go API, so that document may also be of use for scripting plugin authors.
 
+Table of Contents
+=================
+
+  * [Default Configuration](#default-configuration)
+  * [Calling Convention](#calling-convention)
+    * [Reserved Commands](#reserved-commands)
+  * [Getting Started](#getting-started)
+    * [Starting from a Sample Plugin](#starting-from-a-sample-plugin)
+    * [Using Boilerplate Code](#using-boilerplate-code)
+      * [Bash Boilerplate](#bash-boilerplate)
+      * [PowerShell Boilerplate](#powershell-boilerplate)
+      * [Python Boilerplate](#python-boilerplate)
+      * [Ruby Boilerplate](#ruby-boilerplate)
+  * [The Plugin API](#the-plugin-api)
+
 # Default Configuration
 Plugin configuration is fully documented in the [configuration](Configuration.md) article; you should be familiar with that document before beginning to write your own plugins.
 
