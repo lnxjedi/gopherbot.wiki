@@ -3,6 +3,12 @@ Since Gopherbot is designed for ChatOps with the idea of being an 'Enterprise Su
 ## Plugin (non-)Separation
 Gopherbot's design is intended to allow _eventual_ support for a strong separation between external plugins, so that e.g. internally developed plugins can safely coexist with 3rd-party external plugins. This is not yet implemented, however the API design should accommodate it. This would likely involve a helper binary that can run external plugins as different users; currently the robot and all external plugins run as the robot user. Mainly this means that all external plugins can read whatever files the main gopherbot process can read, including the file-based brain.
 
+### Trusted and Untrusted Plugins
+When running Gopherbot for doing real, privileged, security-sensitive work, the official recommendation is:
+ * Never run both trusted and untrusted plugins in the same instance of Gopherbot
+ * Never invite a bot running untrusted plugins into a channel where a bot with trusted plugins is running
+ * Preferably, don't connected bots with trusted and untrusted plugins to the same chat service / team
+
 ## Visibility
 Each plugin can specify one or more of `Users`, `Channels`, `AllChannels`, `RequireAdmin`, `AllowDirect` and `DirectOnly` that will limit who a plugin is visible to, and whether it can be accessed in a given channel or via direct message. For instance, you could allow certain security-sensitive plugins to be visible only in a few invite-only private channels. Note that if a given plugin is available to a user only in certain channels, `help <keyword>` will list the channels where a plugin is available.
 
