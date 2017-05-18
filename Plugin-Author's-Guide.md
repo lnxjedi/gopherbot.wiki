@@ -49,7 +49,7 @@ In addition to the `configure` command, which instructs a plugin to dump it's de
    * The command being called for that plugin
    * An optionally configured `AuthGroup` that the authorizer should treat as the name of a group against which to check user membership
 
-An authorizer plugin is expected to return `bot.Ok` (0) on success, `bot.AuthFailed` (1) when not authorized, and `bot.AuthMechanismFailed` (2) when an underlying authorization service fails or can't be reached. In all other cases, an exit value of (0) is treated as success, and any non-zero value will be reported as an error to the user.
+An authorizer plugin is expected to return `bot.Success` (0) on success, `bot.Fail` (1) when not authorized, and `bot.MechanismFail` (2) when an underlying authorization service fails or can't be reached. In all other cases, an exit value of (0) is treated as success, and any non-zero value will be reported as an error to the user.
 
 # Getting Started
 ## Starting from a Sample Plugin
