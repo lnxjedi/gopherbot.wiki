@@ -42,12 +42,12 @@ Whenever a `CommandMatcher` regex matches a command given to the robot, or a `Me
 
 ## Reserved Commands
 In addition to the `configure` command, which instructs a plugin to dump it's default configuration to standard out, the following commands are reserved:
-* `init` - During startup and reload, the robot will call external plugins with an argument of `init`. Since all environment variables for the robot are set at that point, it would be possible to e.g. save a robot data structure that could be loaded and used in a cron job.
+* `init` - During startup and reload, the robot will call external plugins with a command argument of `init`. Since all environment variables for the robot are set at that point, it would be possible to e.g. save a robot data structure that could be loaded and used in a cron job.
 * `event` - This command is reserved for future use with e.g. user presence change & channel join/leave events
 * `authorize` - This command is used for plugins configured as an `Authorizer`. If a target plugin lists another plugin as it's `Authorizer`, and the authorizer lists that plugin in `Plugins` or has `AllPlugins = true`, then prior to running the target plugin the authorizer plugin will be called with the command `authorize`, followed by three arguments:
    * The name of the plugin requesting authorization
    * The command being called for that plugin
-   * An optionally configured `AuthGroup` that the authorizer should treat as the name of a group against which to check user membership
+   * An optionally configured `AuthRequire` that the authorizer should treat as the name of a group or role required for authorization
 
 An authorizer plugin is expected to return `bot.Success` (0) on success, `bot.Fail` (1) when not authorized, and `bot.MechanismFail` (2) when an underlying authorization service fails or can't be reached. In all other cases, an exit value of (0) is treated as success, and any non-zero value will be reported as an error to the user.
 
