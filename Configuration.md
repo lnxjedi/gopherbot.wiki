@@ -61,7 +61,7 @@ MailConfig:
   User: robot
   Password: itsasecret
 ```
-Email is informational, but required for the robot to be able to send email.
+Both `Email` and `MailConfig` are required for the robot to be able to send email.
 
 ### Connection Protocol
 
@@ -122,8 +122,7 @@ ExternalPlugins:
   Path: plugins/psdemo.ps1
 ```
 Most Gopherbot command plugins ship as single script files for any of several scripting languages. Installing
-a new plugin only entails copying the plugin to an appropriate plugin directory (e.g. `<config dir>/plugins/`) and
-listing the plugin in the robot's `ExternalPlugins`.
+a new plugin only entails copying the plugin to an appropriate plugin directory (e.g. `<config dir>/plugins/`) and listing the plugin in the robot's `ExternalPlugins`, followed by a `reload` command.
 
 ### LocalPort and LogLevel
 
@@ -132,19 +131,17 @@ LocalPort: 8880
 LogLevel: info
 ```
 Gopherbot command plugins communicate with the gopherbot process via JSON over http on a localhost port. The
-port to use is configured with LocalPort. LogLevel specifies the initial logging level for the robot, one of `error`, `warn`, `info`, `debug`, or `trace`. The log level can also be adjusted on the fly by an administrator. Note that on Windows, debug and trace logging is only available in immediate mode during plugin development.
+port to use is configured with `LocalPort`. `LogLevel` specifies the initial logging level for the robot, one of `error`, `warn`, `info`, `debug`, or `trace`. The log level can also be adjusted on the fly by an administrator. Note that on Windows, debug and trace logging is only available in immediate mode during plugin development.
 
 # Plugin Configuration
 
-Gopherbot plugins are highly configurable with respect to which users can access a plugin, and in which channels. This can be very useful in large environments with many robots running many plugins, if only to keep
-the 'help' output to a minimum. Additionally, help text and command routing is configured in yaml, allowing
-the user to e.g. provide synonyms for existing commands.
+Gopherbot plugins are highly configurable with respect to visibility of plugins for various users and channels. In addition to providing a level of security, this can be very useful in large environments with many robots running many plugins, if only to keep the 'help' output to a minimum. The administrator can also configure Authorization and Elevation to further restrict sensitive commands. Additionally, help text and command routing is configured in yaml, allowing the administrator to e.g. provide synonyms for existing commands.
 
 Plugins are configured by reading yaml from **three** locations, with top-level items from each successive read
 overwriting the previous:
 1. The default configuration is obtained from the plugin itself during plugin load, by calling the plugin with `configure` as the first argument
 2. Configuration is then loaded from `<install dir>/conf/plugins/<pluginname>.yaml`; this is where you might configure e.g. credentials required for a given plugin
-3. Finally configuration is loaded from `<config dir>/conf/plugins/<pluginname>.yaml`; this is where you would likely configure a plugin's channels and security-related configuration (allowed users, etc.)
+3. Finally configuration is loaded from `<config dir>/conf/plugins/<pluginname>.yaml`; this is where you would likely configure a plugin's channels and security-related configuration (allowed users, authorization, etc.)
 
 ## Plugin Configuration Directives
 
@@ -155,11 +152,12 @@ Disabled: true
 ```
 Useful for disabling compiled-in Go plugins.
 
-### AllowDirect, DirectOnly, Channels and AllChannels
+### AllowDirect, DenyDirect, DirectOnly, Channels and AllChannels
 
 ```yaml
 AllowDirect: false  # default
-DirectOnly: true    # default: false
+DenyDirect: true    # default false
+DirectOnly: true    # default false
 ```
 ```yaml
 Channels:
@@ -169,15 +167,14 @@ Channels:
 ```yaml
 AllChannels: true
 ```
-AllowDirect indicates whether the plugin's functionality is available via direct message; if not set, the plugin inherits the DefaultAllowDirect value from the robot. DirectOnly indicates the plugin is ONLY available by direct message (private chat). To specify the channels a plugin is available in, you can list the channels explicitly or set `AllChannels` to true. If neither is specified, the plugin falls back to the robot's configured `DefaultChannels`.
+`AllowDirect` and `DenyDirect` interact with the global value of `DefaultAllowDirect` to determine if a plugin is available via direct message. Plugin-level directives override the global setting, and `DenyDirect` overrides `AllowDirect` (if both are mistakenly set). DirectOnly indicates the plugin is ONLY available by direct message (private chat). To specify the channels a plugin is available in, you can list the channels explicitly or set `AllChannels` to true. If neither is specified, the plugin falls back to the robot's configured `DefaultChannels`.
 
 ### CatchAll
 
 ```yaml
 CatchAll: true  # default: false
 ```
-If a plugin specifies `CatchAll`, it will be called with a command of `catchall`, and the message text as an
-argument.
+If a plugin specifies `CatchAll`, and the robot receives a command that doesn't match a plugin, catchall plugins will be called with a command of `catchall`, and the message text as an argument. If configuring a catchall plugin, you should probably set `CatchAll: false` for the included `help` plugin.
 
 ### Users, RequireAdmin
 ```yaml
@@ -186,9 +183,7 @@ Users: [ 'alicek', 'bobc', 'bot:ServerWatch:*' ]
 ```yaml
 RequireAdmin: true  # default: false
 ```
-`Users` and `RequireAdmin` can be used to restrict a given plugin to a given list of users, or only bot
-administrators. If a given plugin isn't allowed for a given user, the robot will behave as if the plugin
-doesn't exist for that user, and won't provide help text. Note that `Users` can take globbing characters, mainly useful for matching messages from another bot or integration.
+`Users` and `RequireAdmin` provide a simple mechanism to restrict visibility of a given plugin to a given list of users, or only bot administrators. If a given plugin isn't allowed for a given user, the robot will behave as if the plugin doesn't exist for that user, and won't provide help text. Note that `Users` can take globbing characters, mainly useful for matching messages from another bot or integration.
 
 ### AuthorizedCommands, AuthorizeAllCommands, Authorizer and AuthRequire
 
