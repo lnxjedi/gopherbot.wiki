@@ -4,7 +4,6 @@ a system administrator who may be deploying plugins written by a third party or 
 Table of Contents
 =================
 
-  * [Table of Contents](#table-of-contents)
   * [Configuration Directories and Configuration File Precedence](#configuration-directories-and-configuration-file-precedence)
   * [Primary Configuration File \- gopherbot\.yaml](#primary-configuration-file---gopherbotyaml)
     * [Configuration Directives](#configuration-directives)
