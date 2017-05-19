@@ -48,7 +48,7 @@ AdminContact: Joe Admin, <sysadmin@my.org>
 Name: Robbie Robot
 Alias: ";"
 ```
-Admin contact and Name are informational only, provided to users who ask for help. Note that you needn't specify `Name` for Slack - the robot will automatically obtain the name configured for the integration. The
+`AdminContact` and `Name` are informational only, provided to users who ask for help. Note that you needn't specify `Name` for Slack - the robot will automatically obtain the name configured for the integration. The
 alias can be used as shorthand for the robot's handle when addressing commands to the robot in a channel.
 
 ### Email and MailConfig
