@@ -69,7 +69,7 @@ Based on these values and the `User` and `Channel` values from the robot, the au
  * bot.Fail (1) - not authorized
  * bot.MechanismFail (2) - a technical issue prevented the robot from determining authorization
 
-Additionally, authorization plugins should provide feedback to the user on `Fail` or `MechanismFail` so they can have the issue addressed, e.g. "Authorization failed: user not a member of group 'foo'"
+Additionally, authorization plugins may provide extra feedback to the user on `Fail` or `MechanismFail` so they can have the issue addressed, e.g. "Authorization failed: user not a member of group 'foo'". In some cases, however, authorization plugins may not have a full Gopherbot API library; they could be written in C, and thus not be able to interact with the user.
 
 ## Elevation Plugins
 Elevation plugins provide the means to request additional authentication from the user for commands where higher assurance of identity is desired. The main `gopherbot.yaml` can specify an elevation plugin as the `DefaultElevator`, which can be overridden by a given plugin specifying an `Elevator`. When the plugin lists commands as `ElevatedCommands` or `ElevateImmediateCommands`, the robot will call the appropriate elevator plugin with a command of `elevate` and a first argument of `true` or `false` for `immediate`. The elevator plugin should interpret `immediate == true` to mean MFA is required every time; when `immediate != true`, successful elevation may persist for a configured timeout period.
@@ -79,7 +79,7 @@ Based on the result of the elevation determination, the plugin should have an ex
  * bot.Fail (1) - elevation failed
  * bot.MechanismFail (2) - a technical issue prevented the robot from processing the elevation request
 
-Additionally, the elevation plugin should provide feedback to the user when elevation isn't successful to indicate the nature of the failure.
+Additionally, the elevation plugin may provide extra feedback to the user when elevation isn't successful to indicate the nature of the failure.
 
 ## Other Reserved Commands
 In addition to the `configure` command, which instructs a plugin to dump it's default configuration to standard out, the following commands are reserved:
