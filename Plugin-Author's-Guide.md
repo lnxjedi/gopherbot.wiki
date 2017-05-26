@@ -60,7 +60,6 @@ Whenever a `CommandMatcher` regex matches a command given to the robot, or a `Me
 ## Authorization Plugins
 To separate command logic from user authorization logic, Gopherbot supports the concept of an **authorization plugin**. The main `gopherbot.yaml` can define a specific plugin as the `DefaultAuthorizer`, and individual plugins can be configured to override this value by specifying their own `Authorizer` plugin. If a plugin lists any commands in it's `AuthorizedCommands` config item, or specifies `AuthorizeAllCommands: true`, then the robot will call the authorizer plugin with a command of `authorize`, followed by the following arguments:
  * The name of the plugin for which authorization is being requested
- * The name of the calling plugin, if called via CallPlugin(...)
  * The optional value of `AuthRequire`, which may be interpreted as a group or role
  * The plugin command being called followed by any arguments passed to the command
 
