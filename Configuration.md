@@ -208,8 +208,6 @@ TrustAllPlugins: true  # default: false
 ```
 `TrustedPlugins` and `TrustAllPlugins` determine which plugins are allowed to use the `CallPlugin(...)` method to call this plugin, or use this plugin for authorization or elevation. When called via `CallPlugin`, there is no authorization or elevation check performed for the target; rather, the target _trusts_ that the calling plugin configured appropriate authorization and/or elevation.
 
-Note that for `Authorizer` or `Elevator` plugins to be used, the authorizer/elevator needs to trust each plugin that has the authorization/elevation configured; normally Authorizers and Elevators would configure `TrustAllPlugins: true`.
-
 ### Elevator, ElevatedCommands and ElevateImmediateCommands
 
 ```yaml
