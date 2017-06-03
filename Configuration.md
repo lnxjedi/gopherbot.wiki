@@ -19,7 +19,7 @@ Table of Contents
   * [Plugin Configuration](#plugin-configuration)
     * [Plugin Configuration Directives](#plugin-configuration-directives)
       * [Disabled](#disabled)
-      * [AllowDirect, DirectOnly, Channels and AllChannels](#allowdirect-directonly-channels-and-allchannels)
+      * [AllowDirect, DenyDirect, DirectOnly, Channels and AllChannels](#allowdirect-denydirect-directonly-channels-and-allchannels)
       * [CatchAll](#catchall)
       * [Users, RequireAdmin](#users-requireadmin)
       * [AuthorizedCommands, AuthorizeAllCommands, Authorizer and AuthRequire](#authorizedcommands-authorizeallcommands-authorizer-and-authrequire)
@@ -156,7 +156,7 @@ Useful for disabling compiled-in Go plugins.
 
 ```yaml
 AllowDirect: false  # default
-DenyDirect: true    # default false
+DenyDirect: true    # default false, used when global DefaultAllowDirect = true
 DirectOnly: true    # default false
 ```
 ```yaml
