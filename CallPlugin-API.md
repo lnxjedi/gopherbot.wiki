@@ -19,8 +19,13 @@ fi
 
 ## Powershell
 ```powershell
-$bot.Say("(not yet implemented)")
+$status = $bot.CallPlugin("psdemo", @("power"))
+if ( $status -ne "Normal" ) {
+  $bot.Reply("Looks like there was a problem!")
+}
 ```
+**NOTE:** PowerShell class methods don't take a variable number of arguments, so the command and any arguments to a command need to be passed as a string array variable.
+
 
 ## Python
 ```python
