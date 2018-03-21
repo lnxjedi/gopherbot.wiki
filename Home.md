@@ -1,1 +1,1 @@
-NOTE: The wiki is deprecated. See README.md and the contents of doc/ for the current documentation.
+NOTE: The wiki is deprecated, and all Gopherbot documentation has been moved to the `doc/` subdirectory. See [the Documentation Index](https://github.com/lnxjedi/gopherbot/blob/master/doc/README.md).
